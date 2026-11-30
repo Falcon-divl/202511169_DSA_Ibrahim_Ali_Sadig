@@ -1,0 +1,220 @@
+import java.util.ArrayList;
+import java.util.Scanner;
+
+class Main {
+
+    
+    static Scanner sc = new Scanner(System.in);
+
+    static String name;
+    static int rollNumber;
+    static double marks;
+
+    static Student student = new Student();
+
+    static ArrayList<Student> arrStudent = new ArrayList<>();
+
+    public static void main(String[] args) {
+
+        int choice;
+        int noFStud;
+
+        displayAppTitle();
+
+        do {
+            displayAppMenu();
+
+            choice = Integer.parseInt(sc.nextLine());
+
+            switch (choice) {
+
+                case 1 -> {
+
+                    
+                    System.out.println("How many students you wanna register?");
+                    noFStud = Integer.parseInt(sc.nextLine());
+
+                    
+                    for (int i = 0; i < noFStud; i++) {
+
+                        System.out.print("Enter student name: ");
+                        name = sc.nextLine();
+
+                        System.out.print("Enter student roll number: ");
+                        rollNumber = Integer.parseInt(sc.nextLine());
+
+                        System.out.print("Enter student marks: ");
+                        marks = Double.parseDouble(sc.nextLine());
+
+                        Student s = new Student(name, rollNumber, marks);
+
+                        registerStudent(s);
+                    }
+
+                    
+                    System.out.println("\n\t=== Preview ===");
+
+                    for (int a = 0; a < arrStudent.size(); a++) {
+
+                        System.out.println(
+                            "Name: " + arrStudent.get(a).getStudName()
+                            + " | Roll Number: "
+                            + arrStudent.get(a).getStudRollNumber()
+                            + " | Marks: "
+                            + arrStudent.get(a).getStudMarks()
+                        );
+                    }
+                }
+
+                case 2 -> {
+
+                    
+                    registerStudent(arrStudent);
+                }
+
+                case 3 -> {
+
+                    
+                    System.out.print("Enter student roll number: ");
+
+                    int searchRoll = Integer.parseInt(sc.nextLine());
+
+                    boolean found = false;
+
+                    for (int i = 0; i < arrStudent.size(); i++) {
+
+                        if (arrStudent.get(i).getStudRollNumber() == searchRoll) {
+
+                            System.out.println("\nStudent Found!");
+                            System.out.println("Name: "
+                                + arrStudent.get(i).getStudName());
+
+                            System.out.println("Roll Number: "
+                                + arrStudent.get(i).getStudRollNumber());
+
+                            System.out.println("Marks: "
+                                + arrStudent.get(i).getStudMarks());
+
+                            found = true;
+                            break;
+                        }
+                    }
+
+                    if (!found) {
+                        System.out.println("Student not found!");
+                    }
+                }
+
+                case 4 -> {
+                    System.out.println("Exiting the program...");
+                }
+
+                default -> {
+                    System.out.println("Invalid choice! Try again.");
+                }
+            }
+
+        } while (choice != 4);
+
+        sc.close();
+    }
+
+    
+    static void displayAppTitle() {
+
+        System.out.println("\t===== STUDENT REGISTRATION SYSTEM =====");
+    }
+
+    
+    static void displayAppMenu() {
+
+        System.out.println("\n\t1. Add Student");
+        System.out.println("\t2. Display Students");
+        System.out.println("\t3. Search Student");
+        System.out.println("\t4. Exit");
+
+        System.out.print("\n\tSelect: ");
+    }
+
+    
+    static void registerStudent(Student std) {
+
+        arrStudent.add(std);
+
+    }
+
+    
+    static void registerStudent(ArrayList<Student> arrStd) {
+
+        if (arrStd.isEmpty()) {
+
+            System.out.println("No students registered!");
+
+        } else {
+
+            System.out.println("\n\t=== STUDENT LIST ===");
+
+            for (int i = 0; i < arrStd.size(); i++) {
+
+                System.out.println("\nStudent " + (i + 1));
+
+                System.out.println("Name: "
+                    + arrStd.get(i).getStudName());
+
+                System.out.println("Roll Number: "
+                    + arrStd.get(i).getStudRollNumber());
+
+                System.out.println("Marks: "
+                    + arrStd.get(i).getStudMarks());
+            }
+        }
+    }
+
+
+
+
+    public class Student {
+
+    
+    private String studName;
+    private int studRollNumber;
+    private double studMarks;
+
+    
+    public Student() {
+    }
+
+    
+    public Student(String studName, int studRollNumber, double studMarks) {
+        this.studName = studName;
+        this.studRollNumber = studRollNumber;
+        this.studMarks = studMarks;
+    }
+
+   
+    public String getStudName() {
+        return this.studName;
+    }
+
+    public int getStudRollNumber() {
+        return this.studRollNumber;
+    }
+
+    public double getStudMarks() {
+        return this.studMarks;
+    }
+
+    
+    public void setStudName(String studName) {
+        this.studName = studName;
+    }
+
+    public void setStudRollNumber(int studRollNumber) {
+        this.studRollNumber = studRollNumber;
+    }
+
+    public void setStudMarks(double studMarks) {
+        this.studMarks = studMarks;
+    }
+}
+}
