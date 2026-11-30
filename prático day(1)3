@@ -1,0 +1,58 @@
+import java.util.Scanner;
+public class day2 {
+    public static void main(String[] args) {
+        String studentname;
+        Scanner input = new Scanner(System.in);
+        double mathMarks,geoMarks, phyMarks, cppMarks, engMarks;
+        System.out.println("\t\t==GRADING SYSTEM==");
+        System.out.println("Enter your student name: ");
+        studentname = input.nextLine();
+        System.out.println("Enter your math marks: ");
+        mathMarks = input.nextDouble();
+        if(mathMarks < 0 || mathMarks > 100){
+            System.out.println("Invalid marks entered for math. Please enter marks between 0 and 100.");
+            return;
+        }
+        System.out.println("Enter your geography marks: ");
+        geoMarks = input.nextDouble();
+        if(geoMarks < 0 || geoMarks > 100){
+            System.out.println("Invalid marks entered for geography. Please enter marks between 0 and 100.");
+            return;
+        }
+        System.out.println("Enter your physics marks: ");
+        phyMarks = input.nextDouble();
+        if(phyMarks < 0 || phyMarks > 100){
+            System.out.println("Invalid marks entered for physics. Please enter marks between 0 and 100.");
+            return;
+        }
+        System.out.println("Enter your C++ marks: ");
+        cppMarks = input.nextDouble();
+        if(cppMarks < 0 || cppMarks > 100){
+            System.out.println("Invalid marks entered for C++. Please enter marks between 0 and 100.");
+            return;
+        }
+        System.out.println("Enter your English marks: ");
+        engMarks = input.nextDouble();
+        if(engMarks < 0 || engMarks > 100){
+            System.out.println("Invalid marks entered for English. Please enter marks between 0 and 100.");
+            return;
+        }
+        double grade;
+        grade = (double) ((mathMarks + geoMarks + phyMarks + cppMarks + engMarks) / 5);
+        if(grade >= 90){
+            System.out.println("Your grade is A");
+        } else if(grade >= 80){
+            System.out.println("Your grade is B");
+        } else if(grade >= 70){
+            System.out.println("Your grade is C");
+        } else if(grade >= 60){
+            System.out.println("Your grade is D");
+        } else{
+            System.out.println("Your grade is F");
+        }
+
+
+    }
+    
+    
+}
