@@ -1,0 +1,22 @@
+class Car {
+    String Name;
+    String model;
+    int year;
+    String sound;
+    
+    public Car(String Name, String model, int year) {
+        this.Name = Name;
+        this.model = model;
+        this.year = year;
+        this.sound = "Vroom!";
+    }
+    
+   
+
+    public void displayInfo() {
+        System.out.println("Name Car: " + Name);
+        System.out.println("Model: " + model);
+        System.out.println("Year: " + year);
+        System.out.println("Sound: " + sound);
+    }
+}
