@@ -4,18 +4,13 @@ public class Main {
     public static void main(String[] args) {
         Scanner input = new Scanner(System.in);
 
-        String password;
+        String password = "";
 
-        while (true) {
+        while (!password.equals("java123")) {
             System.out.print("Enter password: ");
             password = input.nextLine();
-
-            if (password.equals("java123")) {
-                System.out.println("Access granted!");
-                break;
-            } else {
-                System.out.println("Incorrect password. Try again.");
-            }
         }
+
+        System.out.println("Access granted!");
     }
 }
