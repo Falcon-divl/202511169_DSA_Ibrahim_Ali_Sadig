@@ -1,0 +1,16 @@
+public class Main {
+    public static void main(String[] args) {
+
+        int[] numbers = {15, 8, 30, 12, 25};
+
+        int largest = numbers[0];
+
+        for (int num : numbers) {
+            if (num > largest) {
+                largest = num;
+            }
+        }
+
+        System.out.println("Largest = " + largest);
+    }
+}
